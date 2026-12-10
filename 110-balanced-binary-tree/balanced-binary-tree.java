@@ -16,23 +16,22 @@
 class Solution {
     public boolean isBalanced(TreeNode root) {
         
-        return height(root)!=-1;
+         int h = height(root);
+         return h!= -1;
     }
 
-    public int height(TreeNode root){
-       
-       if(root==null) return 0;
+    public int  height(TreeNode root){
 
-       int leftHeight = height(root.left);
-       if(leftHeight == -1) return -1;
+        if(root==null) return 0;
 
-       int rightHeight = height(root.right);
-       if(rightHeight==-1) return -1;
+        int lH = height(root.left);
+        if(lH == -1) return -1;
 
-       if(Math.abs(leftHeight-rightHeight)>1) return -1;
+        int rH = height(root.right);
+        if(rH == -1) return -1;
 
-       return 1 + Math.max(leftHeight,rightHeight);
+        if(Math.abs(lH-rH) > 1) return -1;
 
-
+        return 1 + Math.max(lH,rH);
     }
 }
